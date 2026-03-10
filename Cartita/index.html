@@ -1,0 +1,527 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestro Universo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Twinkle+Star&family=Chewy&family=Delius&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: 'Delius', cursive;
+            color: white;
+            text-align: center;
+            background: linear-gradient(#020024,#090979,#000000);
+            overflow-x: hidden;
+        }
+
+        /* ESTRELLAS */
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            animation: moveStars 80s linear infinite;
+            opacity: 0.7;
+            z-index: -2;
+        }
+
+        @keyframes moveStars {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        /* ESTRELLA FUGAZ */
+
+        .shooting-star {
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: 3px;
+            height: 120px;
+            background: linear-gradient(white, transparent);
+            transform: rotate(45deg);
+            animation: shoot 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes shoot {
+            0% {
+                top: -50px;
+                left: -50px;
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* ASTRONAUTAS */
+
+        .couple-astronauts {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            font-size: 55px;
+            display: flex;
+            gap: 10px;
+            animation: floatCouple 5s ease-in-out infinite;
+        }
+
+        @keyframes floatCouple {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);}
+
+            100% {
+                transform: translateY(0);}
+        }
+
+        /* SECCIONES */
+
+        .section {
+            padding: 70px 20px;
+        }
+
+        h1 {
+            font-family: 'Twinkle Star', cursive;
+            font-size: 50px;
+        }
+
+        h2 {
+            font-family: 'Chewy', cursive;
+            font-size: 30px;
+        }
+
+        button {
+            background: #ff7aa2;
+            font-family: 'Chewy', cursive;
+            font-size: 18px;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                transform: scale(1.1) rotate(-2deg);
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        /* CARTA */
+
+        #carta {
+            max-width: 650px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* FOTOS */
+
+        .slider {
+            width: 70%;
+            max-width: 650px;
+            margin: auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+            .slides img {
+                width: 100%;
+                height: 300px;
+                object-fit: cover;
+                border-radius: 20px;
+                border: 4px solid #ffd166;
+            }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffd166;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .left {
+            left: 10px;
+        }
+
+        .right {
+            right: 10px;
+        }
+
+        /* PLANETAS */
+
+        .song {
+            display: inline-block;
+            margin: 25px;
+        }
+
+        .planet {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff9bd2, #6a4cff);
+            margin: auto;
+            animation: spin 6s linear infinite;
+            animation-play-state: paused;
+            position: relative;
+            box-shadow: 0 0 25px #ffd166;
+        }
+
+            /* anillo del planeta */
+
+            .planet::after {
+                content: "";
+                position: absolute;
+                width: 180px;
+                height: 40px;
+                border: 5px solid #ffd166;
+                border-radius: 50%;
+                top: 50px;
+                left: -20px;
+                transform: rotate(20deg);
+            }
+
+            .planet.playing {
+                animation-play-state: running;
+            }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* CONTADOR */
+
+        #contador {
+            font-size: 22px;
+            color: #ffd166;
+        }
+
+        /* ESTRELLAS LADOS */
+
+        .side-stars {
+            position: fixed;
+            top: 0;
+            height: 100%;
+            width: 80px;
+            pointer-events: none;
+        }
+
+        .left-stars {
+            left: 0;
+        }
+
+        .right-stars {
+            right: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffd166;
+            font-size: 18px;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .final-message {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 25px rgba(255,255,255,0.2);
+        }
+
+        .final-message button {
+                background: #ffd166;
+                color: #1b2631;
+                font-size: 18px;
+                padding: 12px 26px;
+                border-radius: 25px;
+                font-family: 'Chewy', cursive;
+        }
+
+        .final-message button:hover {
+                    transform: scale(1.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="side-stars left-stars">
+
+        <div class="star" style="top:10%">⭐</div>
+        <div class="star" style="top:30%">✨</div>
+        <div class="star" style="top:55%">⭐</div>
+        <div class="star" style="top:75%">✨</div>
+        <div class="star" style="top:90%">⭐</div>
+
+    </div>
+
+    <div class="side-stars right-stars">
+
+        <div class="star" style="top:15%">✨</div>
+        <div class="star" style="top:35%">⭐</div>
+        <div class="star" style="top:60%">✨</div>
+        <div class="star" style="top:80%">⭐</div>
+        <div class="star" style="top:95%">✨</div>
+
+    </div>
+
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="couple-astronauts">
+        👩‍🚀 💖 👨‍🚀
+    </div>
+
+    <div class="section">
+        <h1>Nuestro pequeño universo 🌌</h1>
+        <p>Hice algo especial, para alguien especial, en un dia especial</p>
+        <button onclick="abrir()">Explorar galaxia</button>
+    </div>
+
+    <div id="contenido" class="hidden">
+
+        <div class="section">
+            <h2>Un mensaje desde el planeta Tania</h2>
+            <p id="carta"></p>
+        </div>
+
+        <div class="section">
+
+            <h2>Momentos en nuestra galaxia 📸</h2>
+
+            <div class="slider">
+
+                <button class="arrow left" onclick="mover(-1)">◀</button>
+
+                <div class="slides" id="slides">
+                    <img src="noviecitos.jpeg">
+                    <img src="judo.jpeg">
+                    <img src="arbol.jpeg">
+                    <img src="skating.jpeg">
+                    <img src="espaldas.jpeg">
+                    <img src="match.jpeg">
+                    <img src="valentines.jpeg">
+                    <img src="trip.jpeg">
+                    <img src="foca.jpeg">
+                </div>
+
+                <button class="arrow right" onclick="mover(1)">▶</button>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>5 canciones con las que me imagino en las estrellas contigo 🪐</h2>
+
+            <div class="song">
+                <div class="planet" id="p1"></div>
+                <p>Una que quiero bailar contigo</p>
+                <audio controls onplay="girar('p1')" onpause="parar('p1')">
+                    <source src="WELTiTA.mp3">
+                </audio>
+            </div>
+
+            <div class="song">
+                <div class="planet" id="p2"></div>
+                <p>Para darte mi alma</p>
+                <audio controls onplay="girar('p2')" onpause="parar('p2')">
+                    <source src="On My Soul.mp3">
+                </audio>
+            </div>
+
+            <div class="song">
+                <div class="planet" id="p3"></div>
+                <p>Porque tu amor es de muchos colores</p>
+                <audio controls onplay="girar('p3')" onpause="parar('p3')">
+                    <source src="Opalite.mp3">
+                </audio>
+            </div>
+
+            <div class="song">
+                <div class="planet" id="p4"></div>
+                <p>Creo que sabes porque esta aquí</p>
+                <audio controls onplay="girar('p4')" onpause="parar('p4')">
+                    <source src="Morenamía.mp3">
+                </audio>
+            </div>
+
+            <div class="song">
+                <div class="planet" id="p5"></div>
+                <p>Un pedacito mío</p>
+                <audio controls onplay="girar('p5')" onpause="parar('p5')">
+                    <source src="Fireproof.mp3">
+                </audio>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Tiempo viajando juntos ⏳</h2>
+            <p id="contador"></p>
+        </div>
+
+        <div class="section final-message">
+            <h2>Nuestro viaje apenas empieza… 🌌</h2>
+            <p>Gracias por estos 5 meses creando una galaxia conmigo.</p>
+            <button onclick="CambioyFuera()">Cambio y Fuera ✨</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ABRIR */
+
+        function abrir() {
+            document.getElementById("contenido").classList.remove("hidden");
+        }
+
+        /* CERRAR */
+
+        function cerrarUniverso() {
+            document.getElementById("contenido").classList.add("hidden");
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* CARTA */
+
+        let texto = `Osito.
+        No creo que exista algo que sea suficente para decribir todo lo que siento por tí.
+
+        En menos de 6 meses me haz demostrado lo que significa amar tanto a alguien que dar la vida no es suficiente, y lo que se siente recibir un amor sincero e incondicional,
+        sin excusas, sin prejuicios ni maldad.
+
+        El tiempo que he pasado contigo me ha hecho imaginar muchas cosas que pensé nunca podrían pasar,
+        hijos, una boda, y una persona tan maravillosa con quien pasar todos mis años futuros.
+
+        Se que llevamos una relación relativamente corta, pero la forma en la simplemente supimos que debíamos estar juntos no puede ten otra explicación;
+        estábamos escritos en las estrellas, tú y yo.
+
+        Decidí darte este detalle un poco diferente, pero viene de la parte mas nerd, romántica y enamorada que hay dentro de mí.
+        Gracias por tanto amor a lo largo de estos meses.
+        Espero con ansias el día en que, veamos atrás, y nos demos cuenta de cuanto crecimos juntos.
+
+        Te ama para siempre,
+        Tania ❤️`;
+
+        let i = 0;
+
+        function escribir() {
+            if (i < texto.length) {
+                document.getElementById("carta").innerHTML += texto.charAt(i);
+                i++;
+                setTimeout(escribir, 35);
+            }
+        }
+
+        escribir();
+
+        /* GALERIA */
+
+        let index = 0;
+
+        function mover(d) {
+
+            let slides = document.getElementById("slides");
+            let total = slides.children.length;
+
+            index += d;
+
+            if (index < 0) {
+                index = total - 1;
+            }
+
+            if (index >= total) {
+                index = 0;
+            }
+
+            slides.style.transform = "translateX(-" + index * 100 + "%)";
+        }
+
+        /* PLANETAS */
+
+        function girar(id) {
+            document.getElementById(id).classList.add("playing");
+        }
+
+        function parar(id) {
+            document.getElementById(id).classList.remove("playing");
+        }
+
+        /* CONTADOR */
+
+        let inicio = new Date("2025-10-10");
+
+        function tiempo() {
+
+            let ahora = new Date();
+            let diff = ahora - inicio;
+
+            let dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            document.getElementById("contador").innerHTML =
+                dias + " días en nuestro universo 🌌";
+
+        }
+
+        setInterval(tiempo, 1000);
+
+    </script>
+
+</body>
+</html>
